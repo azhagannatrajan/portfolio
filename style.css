@@ -1113,3 +1113,219 @@ video {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* --- Global Styles and Base Setup (Unchanged) --- */
+html {
+    scroll-behavior: smooth;
+}
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #e5e7eb;
+}
+
+html,
+:host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -moz-tab-size: 4;
+    tab-size: 4;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: normal;
+    font-variation-settings: normal;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    line-height: inherit;
+    background-color: rgb(2 6 23 / 1);
+    color: rgb(241 245 249 / 1);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+/* ... (Rest of the base styles are omitted for brevity, they remain the same) ... */
+
+/* --- Layout and Component Styles (Key Changes) --- */
+
+.main {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* Reduced padding for mobile */
+    padding-right: 1rem; /* Reduced padding for mobile */
+}
+
+/* Header Adjustments */
+.header-container {
+    max-width: 72rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem; /* Adjusted for consistency */
+    padding-right: 1rem; /* Adjusted for consistency */
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Project Grids */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+/* Skills Grid */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+/* Contact Grid */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3rem;
+}
+
+/* Contact Form Fields - Fixed mobile stacking */
+.form-fields {
+    position: relative;
+    display: grid;
+    /* On desktop/tablet, this is 2 columns. On mobile, the media query will override this to 1 column. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+/* Ensure name/email fields span 1 column on desktop but 2 on mobile */
+.form-field {
+    grid-column: span 2 / span 2;
+}
+/* Override for name/email fields on larger screens (desktop) */
+@media (min-width: 993px) {
+    #iartxd, #ijz8ef { /* Name and Email fields */
+        grid-column: span 1 / span 1;
+    }
+}
+/* Make message field always span full width */
+#iiz1bg, .form-fieldset, .form-footer {
+    grid-column: span 2 / span 2;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+/* Tablet and Smaller Desktop (Max 992px) */
+@media (max-width: 992px) {
+    .about-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+        gap: 2.5rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Two columns on tablet */
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr)); /* Four columns on tablet */
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr)); /* Stack columns on tablet/mobile */
+    }
+
+    .footer-container {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+}
+
+/* Mobile Devices (Max 768px - New addition for better mobile navigation) */
+@media (max-width: 768px) {
+    .navbar {
+        /* Hide the regular links and only show the Brand and CTA */
+        display: none; 
+    }
+    
+    .header-container {
+        /* Ensure the brand name is visible */
+        justify-content: space-around;
+    }
+    
+    /* Since we don't have a mobile toggle (hamburger menu), 
+    we must either hide the links or introduce one. For simplicity, 
+    we'll hide the nav links and rely on section scrolling. 
+    A full mobile menu requires JavaScript which is outside CSS scope. 
+    Alternatively, you could make the CTA a menu button. 
+    For now, we keep the original links hidden and assume a simple portfolio flow. */
+}
+
+/* Small Mobile Devices (Max 480px) */
+@media (max-width: 480px) {
+    
+    .main {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    .hero-heading {
+        font-size: 2.25rem; /* Smaller heading on mobile */
+    }
+
+    .about-photo {
+        height: 300px; /* Slightly smaller photo */
+    }
+
+    .hero-actions {
+        flex-direction: column; /* Stack CTAs vertically */
+        align-items: stretch;
+    }
+
+    .hero-socials {
+        justify-content: center; /* Center social icons */
+        padding-top: 1rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(1, minmax(0, 1fr)); /* Single column on mobile */
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Two columns on mobile */
+    }
+    
+    .contact-quick-links {
+        flex-direction: column; /* Stack contact quick links */
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .form-fields {
+        grid-template-columns: repeat(1, minmax(0, 1fr)); /* Single column form layout */
+    }
+    
+    /* Ensure all form elements span full width on small screens */
+    .form-field, .form-fieldset, .form-footer {
+        grid-column: span 1 / span 1;
+    }
+    
+    .form-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .submit-button {
+        width: 100%; /* Full width button */
+    }
+}
